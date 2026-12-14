@@ -321,7 +321,6 @@ footer { padding: 40px 0 56px; text-align: center; font-family: var(--latin); fo
     <div class="fld"><label for="rsvpName">성함</label><input type="text" id="rsvpName" name="name" autocomplete="name"></div>
     <fieldset class="fld"><legend>참석 여부</legend><div class="chips"><label><input type="radio" name="attend" value="참석"><span>참석</span></label><label><input type="radio" name="attend" value="불참"><span>불참</span></label></div></fieldset>
     <div class="fld" data-if-attend><label for="rsvpCount">본인 포함 인원</label><select id="rsvpCount" name="count"><option>1명</option><option>2명</option><option>3명</option><option>4명</option><option>5명 이상</option></select></div>
-    <div class="fld"><label for="rsvpPhone">연락처 (선택)</label><input type="tel" id="rsvpPhone" name="phone" autocomplete="tel" placeholder="010-0000-0000"></div>
     <div class="fld"><label for="rsvpMsg">전하고 싶은 말 (선택)</label><textarea id="rsvpMsg" name="msg" rows="3"></textarea></div>
     <p class="err" id="rsvpErr" hidden></p>
     <div class="modal-acts"><button type="button" id="rsvpClose">닫기</button><button type="submit" class="go" id="rsvpGo">전달하기</button></div>
@@ -347,7 +346,7 @@ const PHOTO_COUNT = 24;            // photos/01.jpg ~ photos/24.jpg
 /* 참석 의사: 구글 폼 주소와 질문별 entry 번호 (비어 있으면 시안 모드) */
 const RSVP_FORM = {
   action: "https://docs.google.com/forms/d/e/1FAIpQLSeWWdtT-l452rR2jE06ba3xCJaa9sSdaBxbdBSXBY5JmJ-EvQ/formResponse",
-  fields: { side: "entry.204127366", name: "entry.1493518188", attend: "entry.15663430", count: "entry.2018830870", phone: "entry.2041096114", msg: "entry.676066164" }
+  fields: { side: "entry.204127366", name: "entry.1493518188", attend: "entry.15663430", count: "entry.2018830870", msg: "entry.676066164" }
 };
 /* 방명록: 글 받는 구글 폼 + 글 보여줄 시트(웹에 게시한 CSV 주소) */
 const GUESTBOOK_FORM = { action: "https://docs.google.com/forms/d/e/1FAIpQLScxYomSk-HRA1vt0Xza8JT8bYrF06PRcDKCgk65bRoj4sPqjA/formResponse", fields: { name: "entry.679441117", msg: "entry.1488941461" } };
@@ -522,7 +521,7 @@ $("#rsvpClose").onclick = () => $("#rsvpModal").hidden = true;
 $("#rsvpModal").addEventListener("click", e => { if (e.target.id === "rsvpModal") $("#rsvpModal").hidden = true; });
 rf.addEventListener("submit", async e => {
   e.preventDefault();
-  const v = { side: rf.side.value, name: rf.name.value.trim(), attend: rf.attend.value, count: rf.count.value, phone: rf.phone.value.trim(), msg: rf.msg.value.trim() };
+  const v = { side: rf.side.value, name: rf.name.value.trim(), attend: rf.attend.value, count: rf.count.value, msg: rf.msg.value.trim() };
   const miss = !v.side ? "누구의 손님인지 골라 주세요." : !v.name ? "성함을 적어 주세요." : !v.attend ? "참석 여부를 골라 주세요." : "";
   const err = $("#rsvpErr");
   if (miss) { err.textContent = miss; err.hidden = false; return; }
