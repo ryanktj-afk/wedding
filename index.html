@@ -160,6 +160,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--sage); outline-
 .chips span { display: block; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; background: #fff; cursor: pointer; }
 .chips input:checked + span { background: var(--sage); border-color: var(--sage); color: #fff; }
 .chips input:focus-visible + span { outline: 2px solid var(--sage); outline-offset: 2px; }
+.side-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.side-col { flex-direction: column; flex-wrap: nowrap; }
+.side-col .side-h { margin: 0 0 2px; font-size: 12px; color: var(--muted); text-align: center; }
+.side-col span { text-align: center; padding: 8px 6px; font-size: 13.5px; word-break: keep-all; }
 .modal-acts { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 6px; }
 .modal-acts button { padding: 13px 0; border-radius: 8px; font-size: 15px; border: 1px solid var(--line); background: var(--sheet); }
 .modal-acts .go { background: var(--sage); border-color: var(--sage); color: #fff; }
@@ -313,7 +317,7 @@ footer { padding: 40px 0 56px; text-align: center; font-family: var(--latin); fo
   <form class="modal-card" id="rsvpForm" novalidate>
     <h3>참석 의사 전달</h3>
     <p class="sub">2027년 3월 6일 토요일 오후 3시 · 양재 엘타워</p>
-    <fieldset class="fld"><legend>누구의 손님으로 오시나요?</legend><div class="chips"><label><input type="radio" name="side" value="신랑 김택진"><span>신랑 김택진</span></label><label><input type="radio" name="side" value="신랑 아버지 김원호"><span>신랑 아버지 김원호</span></label><label><input type="radio" name="side" value="신랑 어머니 서순원"><span>신랑 어머니 서순원</span></label><label><input type="radio" name="side" value="신부 백설희"><span>신부 백설희</span></label><label><input type="radio" name="side" value="신부 아버지 백승기"><span>신부 아버지 백승기</span></label><label><input type="radio" name="side" value="신부 어머니 손윤하"><span>신부 어머니 손윤하</span></label></div></fieldset>
+    <fieldset class="fld"><legend>누구의 손님으로 오시나요?</legend><div class="side-cols"><div class="chips side-col"><p class="side-h">신랑측</p><label><input type="radio" name="side" value="신랑 김택진"><span>신랑 김택진</span></label><label><input type="radio" name="side" value="신랑 아버지 김원호"><span>신랑 아버지 김원호</span></label><label><input type="radio" name="side" value="신랑 어머니 서순원"><span>신랑 어머니 서순원</span></label></div><div class="chips side-col"><p class="side-h">신부측</p><label><input type="radio" name="side" value="신부 백설희"><span>신부 백설희</span></label><label><input type="radio" name="side" value="신부 아버지 백승기"><span>신부 아버지 백승기</span></label><label><input type="radio" name="side" value="신부 어머니 손윤하"><span>신부 어머니 손윤하</span></label></div></div></fieldset>
     <div class="fld"><label for="rsvpName">성함</label><input type="text" id="rsvpName" name="name" autocomplete="name"></div>
     <fieldset class="fld"><legend>참석 여부</legend><div class="chips"><label><input type="radio" name="attend" value="참석"><span>참석</span></label><label><input type="radio" name="attend" value="불참"><span>불참</span></label></div></fieldset>
     <div class="fld" data-if-attend><label for="rsvpCount">본인 포함 인원</label><select id="rsvpCount" name="count"><option>1명</option><option>2명</option><option>3명</option><option>4명</option><option>5명 이상</option></select></div>
